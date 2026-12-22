@@ -44,10 +44,10 @@ export const TAG_PRICE = "$7.50 / tag";
 
 export const PLAN: Plan = {
   name: "Ch'rps",
-  price: "$149",
+  price: "$49",
   unit: "/mo per location",
   description:
-    "One plan with everything included. No tiers, no add-ons, no per-employee fees.",
+    "One flat price for any location, single shop or multi-unit. Everything included, unlimited staff. No tiers, no add-ons, no per-employee fees.",
   features: [
     "NFC-tap task verification and checklists",
     "Par Sheet tracking with par-level alerts",

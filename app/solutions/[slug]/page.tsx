@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Section from "@/components/Section";
-import PlaceholderImage from "@/components/PlaceholderImage";
+import ChecklistPreview from "@/components/ChecklistPreview";
+import { pageMetadata } from "@/lib/seo";
 import FeatureCard from "@/components/FeatureCard";
 import AppIcon from "@/components/AppIcon";
 import Button from "@/components/Button";
@@ -23,10 +24,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const solution = getSolution(slug);
   if (!solution) return {};
-  return {
-    title: solution.label,
-    description: solution.intro,
-  };
+  return pageMetadata({
+    title: solution.seoTitle ?? solution.label,
+    description: solution.seoDescription ?? solution.intro,
+    path: "/solutions/" + solution.slug,
+  });
 }
 
 export default async function SolutionPage({
@@ -37,6 +39,8 @@ export default async function SolutionPage({
   const { slug } = await params;
   const solution = getSolution(slug);
   if (!solution) notFound();
+
+  const preview = solution.sampleLists?.[0] ?? solution.previewList ?? null;
 
   // Treat Shops (primary) gets Verify + Remind + Manage; other verticals
   // get the Verify group only.
@@ -78,10 +82,19 @@ export default async function SolutionPage({
               className="aspect-[4/3] w-full rounded-[var(--radius-card)] object-cover"
             />
           ) : (
-            <PlaceholderImage
-              label={`[IMAGE: ${solution.label} in use]`}
-              aspect="aspect-[4/3]"
-            />
+            preview && (
+              <ChecklistPreview
+                title={preview.title}
+                tasks={preview.tasks}
+                label={
+                  "Preview of a Ch'rps " +
+                  preview.title.toLowerCase() +
+                  " for " +
+                  solution.label.toLowerCase() +
+                  ", with tasks verified by NFC tap"
+                }
+              />
+            )
           )}
         </div>
       </Section>

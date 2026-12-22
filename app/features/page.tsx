@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Section from "@/components/Section";
 import FeatureCard from "@/components/FeatureCard";
 import Button from "@/components/Button";
 import Brand from "@/components/Brand";
 import { FEATURE_GROUPS } from "@/lib/features";
 
-export const metadata: Metadata = {
-  title: "Features",
+export const metadata: Metadata = pageMetadata({
+  title: "NFC Checklist App Features",
   description:
     "Everything Ch'rps does: NFC tap verification, completion photos, shift reminders and missed-list alerts, an Admin Console for managers, Par Sheets and a time clock.",
-};
+  path: "/features",
+});
 
 export default function FeaturesPage() {
   return (

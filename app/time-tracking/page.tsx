@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Brand from "@/components/Brand";
 import AppIcon from "@/components/AppIcon";
 
-export const metadata: Metadata = {
-  title: "Time clock & timesheets",
+export const metadata: Metadata = pageMetadata({
+  title: "NFC Time Clock & Timesheets for Small Shops",
   description:
     "Clock in and out with a tap on your location's NFC tag, then get weekly hours per employee and a CSV ready for your payroll provider.",
-};
+  path: "/time-tracking",
+});
 
 const steps = [
   {

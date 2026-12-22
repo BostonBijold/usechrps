@@ -64,3 +64,26 @@ h1, h2, h3, .font-heading {
 .font-data {
   font-family: var(--font-plex-mono), ui-monospace, monospace;
 }
+
+/* Printable checklist resources: hide site chrome and on-screen extras. */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .print-area > div {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .print-area li,
+  .print-area p {
+    color: #000000;
+  }
+}

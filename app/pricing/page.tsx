@@ -1,28 +1,31 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Check } from "lucide-react";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Brand from "@/components/Brand";
 import { PLAN, KITS, TAG_PRICE } from "@/lib/pricing";
 
-export const metadata: Metadata = {
-  title: "Pricing",
+export const metadata: Metadata = pageMetadata({
+  title: "Pricing: $49/Month per Location",
   description:
-    "One plan for Ch'rps: $149 a month per location, everything included — billed to the business, not per employee.",
-};
+    "Ch'rps pricing is a flat $49/month per location for single or multi-location shops, with every feature included and unlimited staff. NFC tag kits are a one-time cost.",
+  path: "/pricing",
+});
 
 export default function PricingPage() {
   return (
     <>
       <Section className="text-center">
         <h1 className="font-heading text-4xl font-semibold text-ink md:text-5xl">
-          One plan. One price per location.
+          One plan. $49 a month per location.
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-muted">
           <Brand /> is billed per location, not per employee — your price
           doesn&rsquo;t change every time you hire or lose someone. Every
           location gets every feature: checklists, Par Sheets, the time
-          clock, and notifications.
+          clock, and notifications. The same $49/month applies to every
+          location, whether you run a single shop or a multi-unit group.
         </p>
       </Section>
 

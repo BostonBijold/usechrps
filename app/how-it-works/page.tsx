@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Mail, Phone } from "lucide-react";
@@ -7,11 +8,12 @@ import GetInTouchForm from "@/components/GetInTouchForm";
 import AppIcon from "@/components/AppIcon";
 import Brand from "@/components/Brand";
 
-export const metadata: Metadata = {
-  title: "How it works",
+export const metadata: Metadata = pageMetadata({
+  title: "How NFC Checklist Verification Works",
   description:
-    "How Ch'rps works in three steps: stick a tag where the work happens, your crew taps it with their own phone, and you see it from anywhere.",
-};
+    "How Ch'rps works in three steps: stick an NFC tag where the work happens, your crew taps it with their own phone, and you see timestamped proof from anywhere.",
+  path: "/how-it-works",
+});
 
 // Same contact details as app/contact/page.tsx.
 const CONTACT_EMAIL = "contact@usechrps.com";

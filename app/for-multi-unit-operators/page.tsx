@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Brand from "@/components/Brand";
 import AppIcon from "@/components/AppIcon";
 import { FAQS } from "@/lib/faqs";
 
-export const metadata: Metadata = {
-  title: "For multi-unit operators",
+export const metadata: Metadata = pageMetadata({
+  title: "Multi-Location Checklist App for Franchise & Multi-Unit Operators",
   description:
-    "Run the same checklists at every location and see how each one closed — priced per location, not per employee.",
-};
+    "Run the same NFC-verified checklists at every location and see how each one closed. $49/month per location, unlimited staff.",
+  path: "/for-multi-unit-operators",
+});
 
 const points = [
   {

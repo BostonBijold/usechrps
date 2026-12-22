@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Brand from "@/components/Brand";
 import { RESOURCES } from "@/lib/resources";
 
-export const metadata: Metadata = {
-  title: "Resources",
+export const metadata: Metadata = pageMetadata({
+  title: "Free Printable Checklists for Shops & Restaurants",
   description:
-    "Free printable checklists for soft-serve machine cleaning and one-person closing, from Ch'rps.",
-};
+    "Free printable soft-serve machine cleaning checklist and one-person closing checklist for treat shops, drink shops and restaurants.",
+  path: "/resources",
+});
 
 export default function ResourcesPage() {
   return (

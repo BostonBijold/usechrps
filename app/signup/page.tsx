@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Section from "@/components/Section";
 import GetInTouchForm from "@/components/GetInTouchForm";
 import Brand from "@/components/Brand";
 
-export const metadata: Metadata = {
-  title: "Let's talk",
+export const metadata: Metadata = pageMetadata({
+  title: "Get Started",
   description:
-    "Tell us about your shop and we'll get back to you personally about Ch'rps.",
-};
+    "Tell us about your shop and we'll get back to you personally about setting up Ch'rps NFC checklists.",
+  path: "/signup",
+});
 
 // The longer lead form (components/SignupForm.tsx) is kept for when we open
 // real signups; for now this is just a way to start a conversation.

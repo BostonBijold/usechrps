@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SOLUTIONS } from "@/lib/solutions";
-
-const siteUrl = "https://usechrps.com";
+import { RESOURCES } from "@/lib/resources";
+import { canonicalUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
@@ -14,18 +14,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/contact",
     "/resources",
-    "/resources/soft-serve-machine-cleaning-checklist",
-    "/resources/one-person-closing-checklist",
     "/for-multi-unit-operators",
     "/compare",
     "/time-tracking",
     "/pricing",
+    "/terms",
   ];
 
+  const resourcePaths = RESOURCES.map((r) => `/resources/${r.slug}`);
   const solutionPaths = SOLUTIONS.map((s) => `/solutions/${s.slug}`);
 
-  return [...staticPaths, ...solutionPaths].map((path) => ({
-    url: `${siteUrl}${path}`,
+  return [...staticPaths, ...resourcePaths, ...solutionPaths].map((path) => ({
+    url: canonicalUrl(path),
     lastModified: new Date(),
   }));
 }

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { canonicalUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://usechrps.com/sitemap.xml",
+    sitemap: canonicalUrl("/sitemap.xml"),
+    host: canonicalUrl("/"),
   };
 }

@@ -4,6 +4,13 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_TITLE,
+  DEFAULT_DESCRIPTION,
+  OG_IMAGE,
+} from "@/lib/seo";
 
 const fredoka = Fredoka({
   variable: "--font-fredoka",
@@ -29,31 +36,80 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
-const siteUrl = "https://usechrps.com";
-
-const title = "Ch'rps — Know the checklist got done.";
-const description =
-  "Ch'rps verifies opening, closing and cleaning checklists with a tap on an NFC tag, so you know the work got done. Built for treat shops, drink shops and restaurants. Priced per location, not per employee.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: title,
+    default: DEFAULT_TITLE,
     template: "%s — Ch'rps",
   },
-  description,
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  // Fallback canonical/OG for any route that doesn't set its own (e.g. 404).
+  // Every real page overrides these via pageMetadata() in lib/seo.ts.
+  alternates: { canonical: SITE_URL },
   openGraph: {
-    title,
-    description,
-    url: siteUrl,
-    siteName: "Ch'rps",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_US",
+    images: [OG_IMAGE],
   },
   twitter: {
-    card: "summary",
-    title,
-    description,
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/brand/chrps-mark.png`,
+      },
+      email: "contact@usechrps.com",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#software`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      applicationCategory: "BusinessApplication",
+      description:
+        "NFC checklist app for treat shops, drink shops and restaurants: tap-verified opening, closing and cleaning checklists, Par Sheet inventory tracking, and an NFC time clock.",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      offers: {
+        "@type": "Offer",
+        price: "49",
+        priceCurrency: "USD",
+        description:
+          "$49 per month per location, for single or multi-location shops. Everything included, unlimited staff.",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "49",
+          priceCurrency: "USD",
+          unitText: "location",
+          billingDuration: "P1M",
+        },
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -66,6 +122,12 @@ export default function RootLayout({
       <body
         className={`${fredoka.variable} ${merriweather.variable} ${inter.variable} ${plexMono.variable} antialiased flex min-h-screen flex-col`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

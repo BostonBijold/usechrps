@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Section from "@/components/Section";
 import AppIcon from "@/components/AppIcon";
 import { SOLUTIONS } from "@/lib/solutions";
 
-export const metadata: Metadata = {
-  title: "Solutions",
+export const metadata: Metadata = pageMetadata({
+  title: "Checklist Solutions for Treat Shops, Drink Shops & Restaurants",
   description:
-    "Ch'rps for soft-serve, froyo, soda and coffee shops — plus restaurants. Solutions built around how your team actually works.",
-};
+    "NFC-verified opening, closing and cleaning checklists for soft-serve, froyo, ice cream, soda and coffee shops, plus restaurants.",
+  path: "/solutions",
+});
 
 export default function SolutionsPage() {
   return (

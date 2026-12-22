@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Mail, Phone } from "lucide-react";
 import Section from "@/components/Section";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Get in touch with Ch'rps.",
-};
+  description:
+    "Contact Ch'rps about NFC checklist verification, Par Sheets or the NFC time clock for your treat shop, drink shop or restaurant.",
+  path: "/contact",
+});
 
 // TODO: replace with real contact info
 const CONTACT_EMAIL = "contact@usechrps.com";

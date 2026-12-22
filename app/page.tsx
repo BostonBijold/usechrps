@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+import {
+  pageMetadata,
+  DEFAULT_TITLE,
+  DEFAULT_DESCRIPTION,
+} from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/Button";
@@ -6,6 +12,13 @@ import TaskStatePill from "@/components/TaskStatePill";
 import AppIcon from "@/components/AppIcon";
 import Brand from "@/components/Brand";
 import { SOLUTIONS } from "@/lib/solutions";
+
+export const metadata: Metadata = pageMetadata({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 const steps = [
   {

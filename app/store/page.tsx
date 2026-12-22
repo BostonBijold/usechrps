@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Brand from "@/components/Brand";
 import { KITS, TAG_PRICE } from "@/lib/pricing";
 
-export const metadata: Metadata = {
-  title: "Store",
+export const metadata: Metadata = pageMetadata({
+  title: "NFC Tags & Tag Kits",
   description:
-    "Ch'rps-branded NFC tags, ready to use — pre-provisioned and claimed to your company on setup.",
-};
+    "Ch'rps-branded on-metal NFC tags and starter kits, pre-provisioned and claimed to your company on setup.",
+  path: "/store",
+});
 
 const tag = {
   name: "Ch'rps On-Metal Tags",

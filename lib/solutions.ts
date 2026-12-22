@@ -10,6 +10,12 @@ export type Solution = {
   /** Example lists rendered as a "what your crew taps" preview on the solution page. */
   sampleLists?: { title: string; tasks: string[] }[];
   image?: { src: string; alt: string };
+  /** Search-focused <title> for the solution page. */
+  seoTitle?: string;
+  /** Search-focused meta description for the solution page. */
+  seoDescription?: string;
+  /** Checklist shown in the styled preview when no photo is set. */
+  previewList?: { title: string; tasks: string[] };
 };
 
 export const SOLUTIONS: Solution[] = [
@@ -17,6 +23,9 @@ export const SOLUTIONS: Solution[] = [
     slug: "treat-shops",
     label: "Treat Shops",
     tagline: "Soft serve, froyo, ice cream, cookies",
+    seoTitle: "Soft-Serve & Froyo Shop Checklist App with NFC Verification",
+    seoDescription:
+      "NFC checklist app for soft-serve, froyo, ice cream and treat shops. Verify machine cleaning, opening and one-person closing checklists with a tap at the machine.",
     headline: "Know the machine got cleaned — even when you're not there.",
     intro:
       "Soft-serve and froyo machine cleaning, closing checklists, and temp logs, verified with a tap at the machine. Proof for one-person closes, not another camera to watch.",
@@ -51,6 +60,9 @@ export const SOLUTIONS: Solution[] = [
     slug: "drink-shops",
     label: "Drink Shops",
     tagline: "Soda, coffee, drive-thru",
+    seoTitle: "Soda Shop & Coffee Shop Opening and Closing Checklists",
+    seoDescription:
+      "NFC-verified opening and closing checklists for soda shops, coffee shops and drive-thrus: ice machine and syrup-line cleaning, restocking and lock-up, confirmed with a tap.",
     headline: "Every close, every location, verified.",
     intro:
       "Ice machine and syrup-line cleaning, opening and closing lists, and restocking — checked in with a tap at the station, across every window you run.",
@@ -84,8 +96,20 @@ export const SOLUTIONS: Solution[] = [
     slug: "restaurants",
     label: "Restaurants",
     headline: "Trusted checklists for every shift.",
+    seoTitle: "Restaurant Opening & Closing Checklist App with NFC Proof",
+    seoDescription:
+      "Restaurant checklist app with NFC tap verification for opening and closing lists, fridge and freezer temp logs, restroom checks and cash counts, logged as they happen.",
     intro:
       "Fridge and freezer temps, restroom checks, cash counts, opening and closing tasks — logged as they happen, not reconstructed at the end of a shift.",
+    previewList: {
+      title: "Closing checklist",
+      tasks: [
+        "Walk-in fridge and freezer temps logged",
+        "Line cleaned and sanitized",
+        "Restroom check",
+        "Cash count and lock up",
+      ],
+    },
     painPoints: [
       "Missed opening or closing tasks that only surface after something's already gone wrong.",
       "No proof of who actually did a check, or when — just a paper sheet initialed after the fact.",
