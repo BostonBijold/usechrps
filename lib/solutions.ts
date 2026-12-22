@@ -16,6 +16,8 @@ export type Solution = {
   seoDescription?: string;
   /** Checklist shown in the styled preview when no photo is set. */
   previewList?: { title: string; tasks: string[] };
+  /** Free checklist resources linked from the solution page. */
+  relatedResources?: { href: string; label: string }[];
 };
 
 export const SOLUTIONS: Solution[] = [
@@ -35,6 +37,13 @@ export const SOLUTIONS: Solution[] = [
       "A 16-year-old crew that turns over constantly, with no manager on the floor to show them the steps.",
     ],
     primary: true,
+    relatedResources: [
+      { href: "/resources/soft-serve-machine-cleaning-checklist", label: "Soft-serve machine cleaning checklist" },
+      { href: "/resources/frozen-yogurt-shop-opening-closing-checklist", label: "Frozen yogurt shop opening & closing checklist" },
+      { href: "/resources/ice-cream-shop-cleaning-closing-checklist", label: "Ice cream shop cleaning & closing checklist" },
+      { href: "/resources/bakery-treat-shop-closing-checklist", label: "Bakery & treat shop closing checklist" },
+      { href: "/resources/one-person-closing-checklist", label: "One-person closing checklist" },
+    ],
     sampleLists: [
       {
         title: "Machine cleaning",
@@ -70,6 +79,11 @@ export const SOLUTIONS: Solution[] = [
       "Opening and closing lists initialed after the fact, or not at all, when one person runs the window.",
       "Ice machines, syrup lines and dispensers cleaned on the honor system.",
       "No easy way to see how each location closed last night without calling each manager.",
+    ],
+    relatedResources: [
+      { href: "/resources/soda-shop-opening-closing-checklist", label: "Soda shop & dirty soda opening & closing checklist" },
+      { href: "/resources/coffee-shop-opening-closing-checklist", label: "Coffee shop opening & closing checklist" },
+      { href: "/resources/one-person-closing-checklist", label: "One-person closing checklist" },
     ],
     sampleLists: [
       {
@@ -114,6 +128,11 @@ export const SOLUTIONS: Solution[] = [
       "Missed opening or closing tasks that only surface after something's already gone wrong.",
       "No proof of who actually did a check, or when — just a paper sheet initialed after the fact.",
       "Paper checklists filled out in a rush at the end of a shift, not in the moment.",
+    ],
+    relatedResources: [
+      { href: "/resources/one-person-closing-checklist", label: "One-person closing checklist" },
+      { href: "/resources/bakery-treat-shop-closing-checklist", label: "Bakery & treat shop closing checklist" },
+      { href: "/resources/coffee-shop-opening-closing-checklist", label: "Coffee shop opening & closing checklist" },
     ],
   },
   // Hidden for now — keep Gyms and Labs for when they come back.

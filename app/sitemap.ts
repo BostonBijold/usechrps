@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/resources",
     "/for-multi-unit-operators",
     "/compare",
+    "/compare/jolt-alternative",
     "/time-tracking",
     "/pricing",
     "/terms",

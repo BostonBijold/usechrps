@@ -30,6 +30,7 @@ export default function Footer() {
                 <li><Link href="/time-tracking" className="hover:text-brand">Time clock</Link></li>
                 <li><Link href="/for-multi-unit-operators" className="hover:text-brand">Multiple locations</Link></li>
                 <li><Link href="/compare" className="hover:text-brand">Tap vs. checkbox</Link></li>
+                <li><Link href="/compare/jolt-alternative" className="hover:text-brand">Jolt alternative</Link></li>
                 <li><Link href="/store" className="hover:text-brand">Store</Link></li>
               </ul>
             </div>

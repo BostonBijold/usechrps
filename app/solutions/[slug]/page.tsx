@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Section from "@/components/Section";
 import ChecklistPreview from "@/components/ChecklistPreview";
@@ -160,6 +161,32 @@ export default async function SolutionPage({
             Sample lists are a starting point. Follow your local health code
             and your equipment manufacturer&rsquo;s cleaning instructions.
           </p>
+        </Section>
+      )}
+
+      {solution.relatedResources && (
+        <Section bg={solution.sampleLists ? "bg-white" : "bg-card"} tightTop>
+          <div className="mx-auto max-w-2xl">
+            <h2 className="font-heading text-2xl font-semibold text-ink">
+              Free checklists for {solution.label.toLowerCase()}
+            </h2>
+            <p className="mt-3 text-muted">
+              Printable starting points you can use on paper today, or turn
+              into NFC-verified lists with <Brand />.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {solution.relatedResources.map((r) => (
+                <li key={r.href}>
+                  <Link
+                    href={r.href}
+                    className="font-semibold text-brand hover:underline"
+                  >
+                    {r.label} &rarr;
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
       )}
 

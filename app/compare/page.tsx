@@ -213,6 +213,25 @@ export default function ComparePage() {
         </div>
       </Section>
 
+      <Section bg="bg-card">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="font-heading text-2xl font-semibold text-ink">
+            Comparing <Brand /> with Jolt?
+          </h2>
+          <p className="mt-4 text-muted">
+            Jolt is now part of SmartSense, where its checklists are sold as
+            SmartSense Operate. See how <Brand /> compares as a simpler, flat
+            $49/month per location option for treat shops, drink shops and
+            restaurants.
+          </p>
+          <div className="mt-6">
+            <Button href="/compare/jolt-alternative" variant="secondary">
+              See the Jolt / SmartSense comparison
+            </Button>
+          </div>
+        </div>
+      </Section>
+
       <Section>
         <div className="mx-auto max-w-2xl">
           <h2 className="font-heading text-2xl font-semibold text-ink">

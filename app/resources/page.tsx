@@ -9,7 +9,7 @@ import { RESOURCES } from "@/lib/resources";
 export const metadata: Metadata = pageMetadata({
   title: "Free Printable Checklists for Shops & Restaurants",
   description:
-    "Free printable soft-serve machine cleaning checklist and one-person closing checklist for treat shops, drink shops and restaurants.",
+    "Free printable checklists for treat shops, drink shops and restaurants: soft-serve machine cleaning, one-person closing, and opening and closing lists for froyo, soda, ice cream, coffee and bakery shops.",
   path: "/resources",
 });
 
